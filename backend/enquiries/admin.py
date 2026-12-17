@@ -35,6 +35,10 @@ class EnquiryAdmin(admin.ModelAdmin):
         '-created_at',
     )
 
+    list_display_links = ('name',)
+    list_per_page = 25
+    date_hierarchy = 'created_at'
+
     readonly_fields = (
         'created_at',
     )

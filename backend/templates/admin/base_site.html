@@ -1,0 +1,28 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  :root {
+    --primary: #242421;
+    --secondary: #a58a68;
+    --accent: #a58a68;
+    --primary-fg: #f5f2ec;
+    --header-bg: #242421;
+    --header-color: #f5f2ec;
+    --header-branding-color: #f5f2ec;
+    --header-link-color: #f5f2ec;
+    --breadcrumbs-bg: #a58a68;
+    --breadcrumbs-fg: #fff;
+    --breadcrumbs-link-fg: #fff;
+    --object-tools-bg: #a58a68;
+    --object-tools-hover-bg: #8c7352;
+    --button-bg: #a58a68;
+    --button-hover-bg: #8c7352;
+    --default-button-bg: #242421;
+    --default-button-hover-bg: #3a3a36;
+  }
+  #header { border-bottom: 3px solid #a58a68; }
+  .photo-thumb { height: 70px; width: 100px; object-fit: cover; border-radius: 4px; }
+  .photo-thumb-sm { height: 44px; width: 64px; object-fit: cover; border-radius: 3px; }
+  .help-box { background: #f5f2ec; border-left: 4px solid #a58a68; padding: 10px 14px; margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: #333; }
+</style>
+{% endblock %}
