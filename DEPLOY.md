@@ -71,10 +71,13 @@ publish directory `dist`, same environment variable.)
 
 Back on Render, open the service → **Environment** and change:
 
-- `CORS_ALLOWED_ORIGINS` = `https://your-project.vercel.app`
-- `CSRF_TRUSTED_ORIGINS` = `https://your-project.vercel.app`
+- `CORS_ALLOWED_ORIGINS` = your **Vercel** address, `https://your-project.vercel.app`
+  (this is what lets the website talk to the API)
+- `CSRF_TRUSTED_ORIGINS` = your **Render** address, `https://YOUR-API.onrender.com`
+  (this is for logging in to the admin; only needed if the admin login shows
+  "CSRF verification failed")
 
-(no trailing slash). Render redeploys by itself.
+(no trailing slashes). Render redeploys by itself.
 
 ## 6. Add the content
 
