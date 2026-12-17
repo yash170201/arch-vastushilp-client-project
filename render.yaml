@@ -1,0 +1,46 @@
+# Render blueprint: creates the Django API and its PostgreSQL database.
+services:
+  - type: web
+    name: vastushilp-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python manage.py collectstatic --no-input &&
+      python manage.py migrate &&
+      (python manage.py createsuperuser --noinput || true)
+    startCommand: gunicorn config.wsgi:application
+    healthCheckPath: /api/services/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: USE_PROXY_SSL_HEADER
+        value: "True"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vastushilp-db
+          property: connectionString
+      # Fill these in on the Render dashboard (see DEPLOY.md)
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: ADMIN_URL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+
+databases:
+  - name: vastushilp-db
+    plan: free

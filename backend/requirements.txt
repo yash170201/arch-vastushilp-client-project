@@ -1,0 +1,12 @@
+Django==5.2.20
+djangorestframework==3.18.3
+django-cors-headers==4.9.0
+pillow==13.0.0
+python-decouple==3.8
+whitenoise==6.12.0
+dj-database-url==3.1.2
+psycopg[binary]==3.3.10
+cloudinary==1.48.0
+django-cloudinary-storage==0.3.0
+gunicorn==27.0.1
+tzdata==2026.6
