@@ -171,7 +171,9 @@ STORAGES = {
 # uploaded project photos are stored on Cloudinary instead. Enabled by setting
 # CLOUDINARY_URL; without it (local development) photos stay in backend/media/.
 if config('CLOUDINARY_URL', default=''):
-    INSTALLED_APPS.insert(0, 'cloudinary_storage')
+    # Note: 'cloudinary_storage' is deliberately NOT in INSTALLED_APPS. Its
+    # extra collectstatic command is incompatible with Django 5.1+ and the
+    # storage class works without it.
     INSTALLED_APPS.append('cloudinary')
     STORAGES['default'] = {
         'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',
